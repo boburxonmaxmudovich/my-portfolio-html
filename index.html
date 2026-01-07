@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boburxon Maxamatov | Frontend Developer</title>
+    <meta name="description" content="Boburxon Maxamatov - 1 yillik tajribaga ega Frontend Developer. React, Next.js bilan zamonaviy veb-saytlar yarataman.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* Yengil Particles Background */
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: #0d1117;
+        }
+        /* Toza Hero Slider */
+        
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.8s ease;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.2);
+            transition: transform 12s ease-out;
+        }
+        
+        .hero-slide.active .hero-bg {
+            transform: scale(1);
+        }
+        
+        .hero-content {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 0 10%;
+            z-index: 2;
+            background: linear-gradient(to right, rgba(13, 17, 23, 0.9), transparent 70%);
+        }
+        
+        .hero-title {
+            font-size: clamp(50px, 8vw, 100px);
+            font-weight: 800;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.4s ease 0.4s;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(24px, 4vw, 40px);
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.4s ease 0.7s;
+            color: #58a6ff;
+        }
+        
+        .hero-btn {
+            padding: 16px 40px;
+            font-size: 20px;
+            background: #58a6ff;
+            color: #0d1117;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s ease 1s;
+        }
+        
+        .hero-btn:hover {
+            background: #1f6feb;
+        }
+        
+        .hero-slide.active .hero-title,
+        .hero-slide.active .hero-subtitle,
+        .hero-slide.active .hero-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(13, 17, 23, 0.8);
+            border: none;
+            border-radius: 50%;
+            color: #58a6ff;
+            font-size: 32px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(13, 17, 23, 1);
+        }
+        
+        .prev {
+            left: 30px;
+        }
+        
+        .next {
+            right: 30px;
+        }
+        /* Sections */
+        
+        section {
+            padding: 120px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.5s ease;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            font-size: clamp(40px, 6vw, 60px);
+            text-align: center;
+            margin-bottom: 80px;
+            color: #58a6ff;
+        }
+        
+        .about p {
+            font-size: 20px;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+        }
+        
+        .skill {
+            text-align: center;
+            padding: 40px;
+            background: #161b22;
+            border-radius: 12px;
+            transition: all 0.4s;
+        }
+        
+        .skill:hover {
+            transform: translateY(-10px);
+            background: #21262d;
+        }
+        
+        .skill i {
+            font-size: 60px;
+            color: #58a6ff;
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            font-size: 36px;
+            margin: 0 25px;
+            color: #58a6ff;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #1f6feb;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 60px;
+            background: #010409;
+            font-size: 18px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 28px;
+            }
+            .prev {
+                left: 20px;
+            }
+            .next {
+                right: 20px;
+            }
+            section {
+                padding: 100px 5%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+
+    <div id="particles-js"></div>
+
+    <!-- Toza Hero Slider -->
+    <div class="hero-slider" id="heroSlider">
+        <!-- Slayd 1 -->
+        <div class="hero-slide active">
+            <div class="hero-bg" style="background-image: url('https://images.stockcake.com/public/d/4/1/d412d15e-0c28-4ae6-860d-c992cdb308a8_large/neon-cyberpunk-workspace-stockcake.jpg')"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Boburxon Maxamatov</h1>
+                <p class="hero-subtitle">Frontend Developer</p>
+                <button class="hero-btn" onclick="scrollToSection('about')">Men haqimda</button>
+            </div>
+        </div>
+
+        <!-- Slayd 2 -->
+        <div class="hero-slide">
+            <div class="hero-bg" style="background-image: url('https://images.stockcake.com/public/7/2/d/72d11d6a-9bc3-4a9b-b5fe-3d329fd6d008_large/cyberpunk-developer-workspace-stockcake.jpg')"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Zamonaviy Veb</h1>
+                <p class="hero-subtitle">React & Next.js bilan</p>
+                <button class="hero-btn" onclick="scrollToSection('skills')">Ko'nikmalarim</button>
+            </div>
+        </div>
+
+        <!-- Slayd 3 -->
+        <div class="hero-slide">
+            <div class="hero-bg" style="background-image: url('https://4kwallpapers.com/images/wallpapers/neon-city-futuristic-city-cyber-city-cyberpunk-cityscape-5k-3840x2160-8801.jpg')"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Professional Tajriba</h1>
+                <p class="hero-subtitle">1 yillik tajriba bilan</p>
+                <button class="hero-btn" onclick="window.open('https://t.me/boburxonmaxamatov')">Bog'lanish</button>
+            </div>
+        </div>
+
+        <button class="nav-btn prev" onclick="changeSlide(-1)">‹</button>
+        <button class="nav-btn next" onclick="changeSlide(1)">›</button>
+    </div>
+
+    <!-- Men haqimda -->
+    <section id="about" class="about">
+        <h2>Men haqimda</h2>
+        <p>Salom! Men Boburxon Maxamatov, 1 yillik tajribaga ega frontend developer. Zamonaviy texnologiyalar bilan ishlayman va har bir loyihada sifatli natija beraman.</p>
+        <p>React, Next.js, HTML, CSS va JavaScript bilan tez, chiroyli va mobil moslashtirilgan saytlar yarataman.</p>
+    </section>
+
+    <!-- Ko'nikmalar -->
+    <section id="skills">
+        <h2>Ko'nikmalarim</h2>
+        <div class="skills-grid">
+            <div class="skill"><i class="fab fa-html5"></i>
+                <h3>HTML5</h3>
+            </div>
+            <div class="skill"><i class="fab fa-css3-alt"></i>
+                <h3>CSS3</h3>
+            </div>
+            <div class="skill"><i class="fab fa-js-square"></i>
+                <h3>JavaScript</h3>
+            </div>
+            <div class="skill"><i class="fab fa-react"></i>
+                <h3>React.js</h3>
+            </div>
+            <div class="skill"><i class="fas fa-code"></i>
+                <h3>Next.js</h3>
+            </div>
+            <div class="skill"><i class="fas fa-mobile-alt"></i>
+                <h3>Responsive Design</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bog'lanish -->
+    <section class="social-links">
+        <h2>Bog'laning</h2>
+        <div>
+            <a href="https://www.linkedin.com/in/boburxon-maxamatov-897357333/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://instagram.com/boburxonmaxamatov" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/boburxonmaxamatov" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="https://github.com/boburxonmaxmudovich" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Boburxon Maxamatov. Professional Portfolio.
+    </footer>
+
+    <script>
+        // Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+
+        function changeSlide(dir) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + dir + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(() => changeSlide(1), 8000);
+
+        // Scroll animation
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, {
+            threshold: 0.1
+        });
+        sections.forEach(sec => observer.observe(sec));
+
+        // Yengil Particles
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 60
+                },
+                color: {
+                    value: '#58a6ff'
+                },
+                opacity: {
+                    value: 0.4
+                },
+                size: {
+                    value: 3
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#58a6ff',
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2
+                }
+            },
+            interactivity: {
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'repulse'
+                    }
+                }
+            }
+        });
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+
+</html>
